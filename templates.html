@@ -87,7 +87,7 @@
     }
     function list() {
       var out = S().templates.filter(function (t) { return matches(t); });
-      var by = { updated: function (a, b) { return b.updatedAt - a.updatedAt; }, newest: function (a, b) { return b.createdAt - a.createdAt; }, az: function (a, b) { return a.name.localeCompare(b.name); }, used: function (a, b) { return (b.uses.fill + b.uses.generate) - (a.uses.fill + a.uses.generate); } };
+      var by = { updated: function (a, b) { return b.updatedAt - a.updatedAt; }, newest: function (a, b) { return b.createdAt - a.createdAt; }, az: function (a, b) { return a.name.localeCompare(b.name); }, used: function (a, b) { return usedN(b) - usedN(a); } };
       return out.sort(by[ui.sort]);
     }
 
@@ -149,10 +149,17 @@
       if (!inPreview) a.splice(1, 0, '<button class="btn btn--ghost btn--sm" data-act="preview" data-id="' + t.id + '">Preview</button>');
       return a.join("");
     }
+    function usedN(t) { var u = t.uses || {}; return (u.deal || 0) + (u.brief || 0) + (u.manual || 0); }
+    function usedTxt(t) { var u = t.uses || {}; return "used " + usedN(t) + "× (" + (u.deal || 0) + " deal · " + (u.brief || 0) + " brief · " + (u.manual || 0) + " manual)"; }
+    function slotPills(v, max) {
+      var order = { input: 0, ai: 1, fixed: 2 }, fs = v.fields.filter(function (f) { return f.key !== "cta_url"; }).slice().sort(function (a, b) { return order[NT.srcOf(a)] - order[NT.srcOf(b)]; });
+      var look = v.theme && v.theme.locked === "all" ? '<span class="tpl-pill tpl-pill--lock">🔒 Look locked</span>' : '<span class="tpl-pill tpl-pill--theme">🎨 Themable</span>';
+      return fs.slice(0, max).map(function (f) { var s = NT.srcOf(f); return '<span class="tpl-pill tpl-pill--' + s + '">' + (s === "ai" ? "✦ " : s === "fixed" ? "🔒 " : "") + esc(f.label) + "</span>"; }).join("") + (fs.length > max ? '<span class="tpl-pill">+' + (fs.length - max) + "</span>" : "") + look;
+    }
     function card(t) {
       var v = NT.viewOf(t), sel = ui.sel.indexOf(t.id) >= 0;
       var who = t.scope === "system" ? "System library" : "by " + esc(t.owner) + " · " + esc(NT.teamName(t.teamId));
-      var pills = v.fields.slice(0, 5).map(function (f) { return '<span class="tpl-pill">' + (f.locked ? "🔒 " : "") + esc(f.label) + "</span>"; }).join("") + (v.fields.length > 5 ? '<span class="tpl-pill">+' + (v.fields.length - 5) + "</span>" : "");
+      var pills = slotPills(v, 5);
       var notes = "";
       if (t.clonedFrom) notes += '<div class="tpl-meta">Cloned from ' + esc(t.clonedFrom.name) + " v" + t.clonedFrom.version + "</div>";
       if (t.source) notes += '<div class="tpl-meta">Saved from ' + esc(t.source.lander) + " · " + esc(t.source.variant) + "</div>";
@@ -162,7 +169,7 @@
       return '<div class="tpl-card' + (sel ? " is-selected" : "") + '"><div class="tpl-thumb" data-act="preview" data-id="' + t.id + '"><iframe loading="lazy" data-tid="' + t.id + '" title="' + esc(t.name) + '"></iframe><div class="tpl-thumb__badges">' + scopeBadge(t) + "</div></div>" +
         '<button class="tpl-check" data-act="select" data-id="' + t.id + '" title="Select to use several at once">' + (sel ? "✓" : "") + "</button>" +
         '<div class="tpl-card__body"><p class="tpl-card__name">' + esc(t.name) + '</p><div class="tpl-meta">' + who + " · v" + v.version + " · " + NT.ago(t.updatedAt) + "</div>" +
-        '<div class="tpl-meta">' + esc(t.formats.join(", ")) + " · " + (t.click === "multi" ? "Multi click" : "Single click") + " · used " + (t.uses.fill + t.uses.generate) + "× (" + t.uses.fill + " filled, " + t.uses.generate + " generated)</div>" +
+        '<div class="tpl-meta">' + esc(t.formats.join(", ")) + " · " + (t.click === "multi" ? "Multi click" : "Single click") + " · " + usedTxt(t) + "</div>" +
         notes + '<div class="tpl-pills">' + (pills || '<span class="tpl-meta">No fields</span>') + "</div></div>" +
         '<div class="tpl-card__actions">' + actions(t) + "</div></div>";
     }
@@ -183,7 +190,7 @@
       var st = S(), id = NT.uid("ld");
       st.landers.unshift({ id: id, name: result.landerName, workspace: result.workspace, teamId: st.team, variants: result.variants, createdAt: Date.now() });
       NT.save();
-      NT.toast((result.mode === "fill" ? "Lander created from template." : "Generated " + result.variants.length + " variant(s).") + " Opening the builder…");
+      NT.toast("Lander created with " + result.variants.length + " variant(s) — " + (result.mode === "manual" ? "filled manually" : "content filled by AI from the " + (result.mode === "deal" ? "deal" : "brief")) + ". Opening the builder…");
       setTimeout(function () { location.href = "editor.html?name=" + encodeURIComponent(result.landerName) + "&tplLander=" + id; }, 700);
     }
     function act(a, id) {
@@ -215,8 +222,15 @@
     function openPreview(t) {
       var v = NT.viewOf(t);
       var side = '<div class="tpl-tchips">' + scopeBadge(t) + "</div>" + (t.description ? "<p>" + esc(t.description) + "</p>" : "") +
-        '<dl class="tpl-facts"><dt>Owner</dt><dd>' + (t.scope === "system" ? "System library" : esc(t.owner) + " · " + esc(NT.teamName(t.teamId))) + "</dd><dt>Version</dt><dd>v" + v.version + (t.approvedVersion && t.approvedVersion !== t.version && t.teamId === S().team ? " (Global sees v" + t.approvedVersion + ")" : "") + "</dd><dt>Format</dt><dd>" + esc(t.formats.join(", ")) + "</dd><dt>Click flow</dt><dd>" + (t.click === "multi" ? "Multi" : "Single") + "</dd><dt>Style</dt><dd>" + esc(t.style.join(", ") || "—") + "</dd><dt>Vertical</dt><dd>" + esc(t.vertical.join(", ") || "—") + "</dd><dt>Who can edit</dt><dd>" + (t.scope === "system" ? "Super-admin only" : t.editPolicy === "team" ? "Anyone in the team" : "Only the owner") + "</dd><dt>Used</dt><dd>" + t.uses.fill + " filled · " + t.uses.generate + " generated</dd></dl>" +
-        '<div class="tpl-sec"><span>Fields (' + v.fields.length + ")</span></div>" + v.fields.map(function (f) { return '<div class="tpl-vrow"><span>' + (f.locked ? "🔒 " : "") + "<b>" + esc(f.label) + "</b> · " + NT.FIELD_TYPES[f.type] + (f.required ? " · required" : "") + '</span><span class="tpl-meta" style="flex:0 1 auto;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (f.type === "image" ? "image" : esc(f.default)) + "</span></div>"; }).join("") +
+        '<dl class="tpl-facts"><dt>Owner</dt><dd>' + (t.scope === "system" ? "System library" : esc(t.owner) + " · " + esc(NT.teamName(t.teamId))) + "</dd><dt>Version</dt><dd>v" + v.version + (t.approvedVersion && t.approvedVersion !== t.version && t.teamId === S().team ? " (Global sees v" + t.approvedVersion + ")" : "") + "</dd><dt>Format</dt><dd>" + esc(t.formats.join(", ")) + "</dd><dt>Click flow</dt><dd>" + (t.click === "multi" ? "Multi" : "Single") + "</dd><dt>Style</dt><dd>" + esc(t.style.join(", ") || "—") + "</dd><dt>Vertical</dt><dd>" + esc(t.vertical.join(", ") || "—") + "</dd><dt>Who can edit</dt><dd>" + (t.scope === "system" ? "Super-admin only" : t.editPolicy === "team" ? "Anyone in the team" : "Only the owner") + "</dd><dt>Used</dt><dd>" + usedTxt(t).replace("used ", "") + "</dd></dl>" +
+        ["input", "ai", "fixed"].map(function (s) {
+          var fs = v.fields.filter(function (f) { return NT.srcOf(f) === s; }); if (!fs.length) return "";
+          return '<div class="tpl-sec"><span>' + { input: "Input — the user gives", ai: "✦ AI — filled from the deal or brief", fixed: "🔒 Fixed — set by the owner" }[s] + " (" + fs.length + ")</span></div>" + fs.map(function (f) {
+            var meta = f.key === "cta_url" ? "from deal / brief" : s === "ai" ? (f.type === "list" ? (f.count || 3) + " × " : "") + "≤" + f.maxChars + " chars" + (f.hint ? " · " + esc(f.hint) : "") : s === "fixed" ? (f.fromDeal ? "deal’s disclaimer wins" : "fixed text") : NT.FIELD_TYPES[f.type] + (f.required ? " · required" : "");
+            return '<div class="tpl-vrow"><span><b>' + esc(f.label) + '</b></span><span class="tpl-meta" style="flex:0 1 auto;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(meta) + '">' + meta + "</span></div>";
+          }).join("");
+        }).join("") +
+        '<div class="tpl-sec"><span>Look (' + (v.theme.locked === "all" ? "locked" : "themable") + ")</span></div>" + '<div class="tpl-vrow"><span>' + NT.TOKENS.map(function (tk) { var val = v.theme.defaults[tk.key], lk = v.theme.locked === "all" || (v.theme.locked || []).indexOf(tk.key) >= 0; return (tk.type === "color" ? '<i class="tpl-dot" style="background:' + esc(val) + '"></i>' : "") + (lk ? "🔒" : "") + esc(tk.type === "radius" ? val + "px" : val); }).join(" · ") + "</span></div>" +
         '<div class="tpl-note tpl-note--warn">Placeholders (example.com links, sample phone, widget slots) block publishing until replaced.</div><div style="display:flex;gap:6px;flex-wrap:wrap" data-pactions>' + actions(t, true) + "</div>";
       var m = NT.modal({ title: esc(t.name), sub: esc(t.formats.join(", ")) + " · v" + v.version, body: NT.previewPane() + '<div class="tpl-side">' + side + "</div>" });
       NT.wireDevice(m); m.querySelector("[data-pv]").srcdoc = NT.applyFields(v.html, v.fields, {});

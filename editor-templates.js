@@ -57,7 +57,7 @@
     if (chatEl && lander.variants[0]) {
       var src = lander.variants[0].sourceTemplate, wb = document.createElement("div");
       wb.className = "chat-bubble"; chatEl.appendChild(wb);
-      wb.innerHTML ="Created <strong>" + lander.variants.length + " variant" + (lander.variants.length > 1 ? "s" : "") + "</strong> from template <strong>" + esc(src.templateName) + "</strong> (" + (src.mode === "fill" ? "filled, no AI" : "generated") + "). Set a deal or real destination before publishing — template placeholders block Publish.";
+      wb.innerHTML ="Created <strong>" + lander.variants.length + " variant" + (lander.variants.length > 1 ? "s" : "") + "</strong> from template <strong>" + esc(src.templateName) + "</strong> (" + (src.contentSource === "deal" ? "AI fill from deal " + esc(src.dealName) : src.contentSource === "brief" ? "AI fill from a custom brief" : "manual fill") + ", look: " + esc(src.theme && src.theme.preset === "brand_kit" ? "brand kit" : (src.theme && src.theme.preset) || "template") + "). Use <b>Swap deal</b> on the chip to make a new variant for another deal.";
     }
   } else {
     (st.editorVariants[landerName] || []).forEach(function (v) { addOption(v); });
@@ -71,7 +71,7 @@
     frame.style.display = "none"; stage.style.display = ""; iframe.srcdoc = v.html;
     var s = v.sourceTemplate;
     chip = document.createElement("span"); chip.id = "tpl-source-chip"; chip.className = "tpl-source-chip";
-    chip.innerHTML = "⧉ From template: <b>" + esc(s.templateName) + "</b> v" + s.templateVersion + ' <span class="tpl-badge ' + (s.mode === "fill" ? "tpl-badge--fill" : "tpl-badge--gen") + '">' + (s.mode === "fill" ? "filled" : "generated") + '</span><button type="button" title="Open the fields again and create a new variant">Re-fill</button>';
+    chip.innerHTML = "⧉ From template: <b>" + esc(s.templateName) + "</b> v" + s.templateVersion + ' <span class="tpl-badge ' + (s.contentSource === "manual" ? "tpl-badge--fill" : "tpl-badge--gen") + '">' + (s.contentSource === "deal" ? "deal · " + esc((s.dealName || "").split("·").pop().trim()) : s.contentSource === "brief" ? "brief" : "manual") + '</span><button type="button" title="Open the Use dialog with these values; changing the deal refreshes AI slots, edited ones are kept">Swap deal / Re-fill</button>';
     label.appendChild(chip);
     chip.querySelector("button").onclick = function () { refill(v); };
   }
@@ -89,7 +89,7 @@
     var t = NT.get(v.sourceTemplate.templateId);
     if (!t || !NT.canSee(t)) { NT.toast("That template is no longer available to your team."); return; }
     if (variantCount() >= 5) { NT.toast("This lander already has 5 variants."); return; }
-    NT.openUse({ ids: [t.id], mode: "fill", initialValues: v.sourceTemplate.fieldValues, target: { type: "existing", landerName: landerName, existingCount: variantCount() }, onDone: addVariants });
+    NT.openUse({ ids: [t.id], initial: v.sourceTemplate, target: { type: "existing", landerName: landerName, existingCount: variantCount() }, onDone: addVariants });
   }
 
   /* ---------- "+ From template" → picker → Use dialog ---------- */
@@ -132,7 +132,7 @@
     if (cta) {
       var url = (document.getElementById("editor-offer-dest-url") || {}).textContent || "";
       cta.setAttribute("data-href", url.trim() || "https://trk.pmsrv.co/v2/trk?adid=SfAuto01&tps=fb&tpid={{route}}");
-      cta.style.background = "var(--field-theme_color," + rgbToHex(getComputedStyle(live).backgroundColor) + ")";
+      cta.style.background = "var(--t-primary," + rgbToHex(getComputedStyle(live).backgroundColor) + ")";
     }
     var base = location.href.replace(/[^/]*$/, "");
     return '<!doctype html><html><head><meta charset="utf-8"><base href="' + base + '"><link rel="stylesheet" href="styles.css"><script>fbq("init","123456789")<\/script><style>body{margin:0;background:#fff}.mobile-frame{width:auto!important;max-width:none!important;height:auto!important;min-height:100vh;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}</style></head><body>' + c.outerHTML + "</body></html>";
