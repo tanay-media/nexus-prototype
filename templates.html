@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Templates · nexus</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="templates.css" />
+</head>
+<body>
+  <div class="top-strip"></div>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="index.html" class="brand-tile" title="Home" aria-label="nexus"><img src="img/nexus-logo.svg" alt="nexus" class="brand-tile__img" width="24" height="24" decoding="async" /></a>
+      <nav class="nav">
+        <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a>
+        <a href="landers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Landers</a>
+        <a href="templates.html" class="is-active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Templates</a>
+        <a href="widgets.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Widgets</a>
+        <a href="reports.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Reports</a>
+        <a href="offers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>Offers</a>
+        <a href="domains.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Domains</a>
+        <a href="logs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Logs</a>
+        <a href="settings.html" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+      </nav>
+      <div class="avatar">K</div>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <h1>Templates</h1>
+        <div class="page-header__right">
+          <a class="btn" href="editor.html?name=Summer%20Sale&amp;variant=Main%20hero" title="Open a lander and use Save as template on any variant">＋ Save a variant as template</a>
+        </div>
+      </div>
+
+      <div class="tpl-demo-bar">
+        <b>Prototype controls</b> · You are <b>Tanay</b>
+        <label>Team <select id="tpl-team"></select></label>
+        <label>Role <select id="tpl-role"><option value="member">Team member</option><option value="admin">Template admin (super-admin)</option></select></label>
+        <button class="btn btn--ghost btn--sm" id="tpl-reset">↺ Reset demo data</button>
+        <span style="flex:1"></span>
+        <a href="https://tree.mn/a360-documentation/the-lander-project/-/merge_requests/59" target="_blank" rel="noopener" class="tpl-meta">PRD v2 ↗</a>
+      </div>
+
+      <div class="tabs" role="tablist" id="tpl-tabs"></div>
+      <div class="tpl-toolbar">
+        <input type="search" class="input" id="tpl-q" placeholder="Search name, tag, colour or field…" />
+        <select class="select" id="tpl-sort"><option value="updated">Recently updated</option><option value="newest">Newest</option><option value="az">A – Z</option><option value="used">Most used</option></select>
+        <span style="flex:1"></span>
+        <span class="tpl-meta" id="tpl-count"></span>
+      </div>
+      <div id="tpl-filters"></div>
+      <div id="tpl-grid"></div>
+    </main>
+  </div>
+  <div id="tpl-selbar"></div>
+
+  <script src="templates-core.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var NT = window.NexusTemplates, esc = NT.esc;
+    var ui = { tab: "all", q: "", sort: "updated", f: { format: [], click: [], color: [] }, sel: [] };
+    try { var saved = JSON.parse(sessionStorage.getItem("tpl.ui") || "null"); if (saved) ui = Object.assign(ui, saved, { sel: [] }); } catch (e) {}
+    function persistUi() { try { sessionStorage.setItem("tpl.ui", JSON.stringify(ui)); } catch (e) {} }
+    var S = function () { return NT.state(); };
+
+    /* ---------- filtering (v1 §7.2: OR inside a group, AND across groups, counts) ---------- */
+    function inTab(t, tab) {
+      var st = S();
+      if (tab === "system") return t.scope === "system";
+      if (tab === "global") return t.scope === "team" && t.visibility === "global" && (t.globalStatus === "approved" || (t.globalStatus === "pending" && NT.isAdmin()));
+      if (tab === "team") return t.scope === "team" && t.teamId === st.team;
+      return true;
+    }
+    function facetVals(t, g) { return g === "format" ? t.formats : g === "click" ? [t.click] : t.colors; }
+    function matches(t, skipGroup) {
+      if (!NT.canSee(t) || !inTab(t, ui.tab)) return false;
+      for (var g in ui.f) { if (g === skipGroup || !ui.f[g].length) continue; var v = facetVals(t, g); if (!ui.f[g].some(function (x) { return v.indexOf(x) >= 0; })) return false; }
+      if (ui.q) {
+        var q = ui.q.toLowerCase(), view = NT.viewOf(t);
+        var hay = [t.name, t.description, t.formats.join(" "), t.colors.join(" "), t.style.join(" "), t.vertical.join(" "), view.fields.map(function (f) { return f.label; }).join(" ")].join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    }
+    function list() {
+      var out = S().templates.filter(function (t) { return matches(t); });
+      var by = { updated: function (a, b) { return b.updatedAt - a.updatedAt; }, newest: function (a, b) { return b.createdAt - a.createdAt; }, az: function (a, b) { return a.name.localeCompare(b.name); }, used: function (a, b) { return (b.uses.fill + b.uses.generate) - (a.uses.fill + a.uses.generate); } };
+      return out.sort(by[ui.sort]);
+    }
+
+    /* ---------- render ---------- */
+    function render() {
+      var st = S();
+      document.getElementById("tpl-team").value = st.team;
+      document.getElementById("tpl-role").value = st.role;
+      var vis = st.templates.filter(NT.canSee);
+      var pending = st.templates.filter(function (t) { return t.globalStatus === "pending"; }).length;
+      var tabs = [["all", "All"], ["system", "System"], ["global", "Global"], ["team", NT.teamName(st.team)]];
+      document.getElementById("tpl-tabs").innerHTML = tabs.map(function (x) {
+        var n = vis.filter(function (t) { return inTab(t, x[0]); }).length;
+        var extra = x[0] === "global" && NT.isAdmin() && pending ? ' <span class="tpl-badge tpl-badge--pending">' + pending + " to review</span>" : "";
+        return '<button type="button" class="tab' + (ui.tab === x[0] ? " is-active" : "") + '" data-tab="' + x[0] + '">' + esc(x[1]) + ' <span class="tab-count">' + n + "</span>" + extra + "</button>";
+      }).join("");
+      renderFilters();
+      var items = list();
+      document.getElementById("tpl-count").textContent = items.length + " template" + (items.length === 1 ? "" : "s");
+      var grid = document.getElementById("tpl-grid");
+      if (!items.length) {
+        grid.innerHTML = '<div class="tpl-empty">' + (ui.tab === "team" ? "No team templates yet.<br><br>Clone one from System or Global, or open a lander and use <b>Save as template</b> on a variant." : "No templates match these filters.") + "</div>";
+      } else {
+        grid.innerHTML = '<div class="tpl-grid">' + items.map(card).join("") + "</div>";
+        grid.querySelectorAll("iframe[data-tid]").forEach(function (f) { var t = NT.get(f.dataset.tid), v = NT.viewOf(t); f.srcdoc = NT.applyFields(v.html, v.fields, {}); });
+      }
+      renderSelbar();
+      wire();
+    }
+    function renderFilters() {
+      var groups = [["format", "Format", NT.FORMATS], ["click", "Click", ["single", "multi"]], ["color", "Colour", ["Blue", "Green", "Orange", "Purple", "Teal"]]];
+      document.getElementById("tpl-filters").innerHTML = groups.map(function (g) {
+        return '<div class="tpl-filter-row"><span class="tpl-filter-row__label">' + g[1] + "</span>" + g[2].map(function (v) {
+          var n = S().templates.filter(function (t) { return matches(t, g[0]) && facetVals(t, g[0]).indexOf(v) >= 0; }).length;
+          var on = ui.f[g[0]].indexOf(v) >= 0;
+          return '<button class="tpl-chip' + (on ? " is-on" : "") + (n === 0 && !on ? " is-zero" : "") + '" data-fg="' + g[0] + '" data-fv="' + esc(v) + '">' + esc(v === "single" ? "Single click" : v === "multi" ? "Multi click" : v) + " <small>" + n + "</small></button>";
+        }).join("") + "</div>";
+      }).join("");
+    }
+    function scopeBadge(t) {
+      if (t.scope === "system") return '<span class="tpl-badge tpl-badge--system">System</span>';
+      var b = "";
+      if (t.visibility === "global" && t.globalStatus === "approved") b += '<span class="tpl-badge tpl-badge--global">Global</span>';
+      else b += '<span class="tpl-badge tpl-badge--team">Team</span>';
+      if (t.globalStatus === "pending") b += '<span class="tpl-badge tpl-badge--pending">Pending review</span>';
+      if (t.globalStatus === "rejected") b += '<span class="tpl-badge tpl-badge--rejected">Global rejected</span>';
+      return b;
+    }
+    function actions(t, inPreview) {
+      var a = ['<button class="btn btn--black btn--sm" data-act="use" data-id="' + t.id + '">Use</button>'];
+      a.push('<button class="btn btn--sm" data-act="clone" data-id="' + t.id + '">' + (t.scope === "system" ? "Clone to edit" : "Clone") + "</button>");
+      if (NT.canEdit(t)) a.push('<button class="btn btn--sm" data-act="edit" data-id="' + t.id + '">Edit</button>');
+      if (t.scope === "team" && t.teamId === S().team && NT.canEdit(t)) {
+        if (t.visibility !== "global" || t.globalStatus === "rejected") a.push('<button class="btn btn--sm" data-act="request" data-id="' + t.id + '">' + (NT.isAdmin() ? "Make Global" : "Request Global") + "</button>");
+        else a.push('<button class="btn btn--ghost btn--sm" data-act="withdraw" data-id="' + t.id + '">' + (t.globalStatus === "pending" ? "Cancel request" : "Withdraw from Global") + "</button>");
+      }
+      if (t.globalStatus === "pending" && NT.isAdmin()) { a.push('<button class="btn btn--sm" data-act="approve" data-id="' + t.id + '">✓ Approve</button>'); a.push('<button class="btn btn--sm btn--danger" data-act="reject" data-id="' + t.id + '">Reject</button>'); }
+      if (NT.canDelete(t)) a.push('<button class="btn btn--ghost btn--sm btn--danger" data-act="delete" data-id="' + t.id + '">Delete</button>');
+      if (!inPreview) a.splice(1, 0, '<button class="btn btn--ghost btn--sm" data-act="preview" data-id="' + t.id + '">Preview</button>');
+      return a.join("");
+    }
+    function card(t) {
+      var v = NT.viewOf(t), sel = ui.sel.indexOf(t.id) >= 0;
+      var who = t.scope === "system" ? "System library" : "by " + esc(t.owner) + " · " + esc(NT.teamName(t.teamId));
+      var pills = v.fields.slice(0, 5).map(function (f) { return '<span class="tpl-pill">' + (f.locked ? "🔒 " : "") + esc(f.label) + "</span>"; }).join("") + (v.fields.length > 5 ? '<span class="tpl-pill">+' + (v.fields.length - 5) + "</span>" : "");
+      var notes = "";
+      if (t.clonedFrom) notes += '<div class="tpl-meta">Cloned from ' + esc(t.clonedFrom.name) + " v" + t.clonedFrom.version + "</div>";
+      if (t.source) notes += '<div class="tpl-meta">Saved from ' + esc(t.source.lander) + " · " + esc(t.source.variant) + "</div>";
+      if (t.globalStatus === "pending" && t.review) notes += '<div class="tpl-meta">Review note: “' + esc(t.review.note || "—") + "” — " + esc(t.review.requestedBy) + "</div>";
+      if (t.globalStatus === "rejected" && t.review) notes += '<div class="tpl-meta" style="color:#a31a1a">Rejected: ' + esc(t.review.reason) + "</div>";
+      if (t.visibility === "global" && t.teamId !== S().team && t.approvedVersion && t.approvedVersion !== t.version) notes += '<div class="tpl-meta">You see the approved v' + t.approvedVersion + "</div>";
+      return '<div class="tpl-card' + (sel ? " is-selected" : "") + '"><div class="tpl-thumb" data-act="preview" data-id="' + t.id + '"><iframe loading="lazy" data-tid="' + t.id + '" title="' + esc(t.name) + '"></iframe><div class="tpl-thumb__badges">' + scopeBadge(t) + "</div></div>" +
+        '<button class="tpl-check" data-act="select" data-id="' + t.id + '" title="Select to use several at once">' + (sel ? "✓" : "") + "</button>" +
+        '<div class="tpl-card__body"><p class="tpl-card__name">' + esc(t.name) + '</p><div class="tpl-meta">' + who + " · v" + v.version + " · " + NT.ago(t.updatedAt) + "</div>" +
+        '<div class="tpl-meta">' + esc(t.formats.join(", ")) + " · " + (t.click === "multi" ? "Multi click" : "Single click") + " · used " + (t.uses.fill + t.uses.generate) + "× (" + t.uses.fill + " filled, " + t.uses.generate + " generated)</div>" +
+        notes + '<div class="tpl-pills">' + (pills || '<span class="tpl-meta">No fields</span>') + "</div></div>" +
+        '<div class="tpl-card__actions">' + actions(t) + "</div></div>";
+    }
+    function renderSelbar() {
+      var el = document.getElementById("tpl-selbar");
+      if (!ui.sel.length) { el.innerHTML = ""; return; }
+      el.innerHTML = '<div class="tpl-selbar">' + ui.sel.length + ' selected <button class="btn btn--ghost btn--sm" style="color:#ccc" data-act="clear">Clear</button><button class="btn btn--sm" data-act="use-many">Use ' + ui.sel.length + " template" + (ui.sel.length > 1 ? "s" : "") + "</button></div>";
+      el.querySelectorAll("[data-act]").forEach(function (b) { b.onclick = function () { act(b.dataset.act, b.dataset.id); }; });
+    }
+    function wire() {
+      document.querySelectorAll("#tpl-tabs [data-tab]").forEach(function (b) { b.onclick = function () { ui.tab = b.dataset.tab; persistUi(); render(); }; });
+      document.querySelectorAll("#tpl-filters [data-fg]").forEach(function (b) { b.onclick = function () { var arr = ui.f[b.dataset.fg], i = arr.indexOf(b.dataset.fv); if (i < 0) arr.push(b.dataset.fv); else arr.splice(i, 1); persistUi(); render(); }; });
+      document.querySelectorAll("#tpl-grid [data-act]").forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); act(b.dataset.act, b.dataset.id); }; });
+    }
+
+    /* ---------- actions ---------- */
+    function goToLander(result) {
+      var st = S(), id = NT.uid("ld");
+      st.landers.unshift({ id: id, name: result.landerName, workspace: result.workspace, teamId: st.team, variants: result.variants, createdAt: Date.now() });
+      NT.save();
+      NT.toast((result.mode === "fill" ? "Lander created from template." : "Generated " + result.variants.length + " variant(s).") + " Opening the builder…");
+      setTimeout(function () { location.href = "editor.html?name=" + encodeURIComponent(result.landerName) + "&tplLander=" + id; }, 700);
+    }
+    function act(a, id) {
+      var t = id && NT.get(id), st = S();
+      if (a === "select") { var i = ui.sel.indexOf(id); if (i >= 0) ui.sel.splice(i, 1); else if (ui.sel.length >= 5) NT.toast("You can use up to 5 templates at once."); else ui.sel.push(id); render(); return; }
+      if (a === "clear") { ui.sel = []; render(); return; }
+      if (a === "use") { NT.openUse({ ids: [id], target: { type: "new" }, onDone: goToLander }); return; }
+      if (a === "use-many") { NT.openUse({ ids: ui.sel.slice(), target: { type: "new" }, onDone: function (r) { ui.sel = []; goToLander(r); } }); return; }
+      if (a === "preview") { openPreview(t); return; }
+      if (a === "clone") { var c = NT.cloneTo(t); ui.tab = "team"; persistUi(); render(); NT.toast("Cloned into " + esc(NT.teamName(st.team)) + " as v1 — you own it. The original is untouched."); return; }
+      if (a === "edit") { NT.openFieldsEditor({ mode: "edit", id: id, onSaved: render }); return; }
+      if (a === "request") {
+        if (NT.isAdmin()) { NT.requestGlobal(t); render(); NT.toast("Published to Global — every team can use it now."); return; }
+        askText("Request Global", "Every team will see this template after a template admin approves it. Add a note for the reviewer (optional).", "Why it’s worth sharing", false, function (note) { NT.requestGlobal(t, note); render(); NT.toast("Request sent. It stays team-only until approved."); });
+        return;
+      }
+      if (a === "withdraw") { NT.withdraw(t); render(); NT.toast("Back to team-only. Landers already made from it are unaffected."); return; }
+      if (a === "approve") { NT.review(t, true); render(); NT.toast("Approved — every team sees v" + t.approvedVersion + " now."); return; }
+      if (a === "reject") { askText("Reject Global request", "The requester sees your reason on the card.", "Reason (required)", true, function (r) { NT.review(t, false, r); render(); NT.toast("Rejected. The template stays in its team."); }); return; }
+      if (a === "delete") {
+        var m = NT.modal({ small: true, title: "Delete template", body: "<p>Delete <b>" + esc(t.name) + "</b>? Its version history goes too. Landers already made from it are not affected.</p>", foot: '<button class="btn" data-close>Cancel</button><button class="btn btn--black" data-ok>Delete</button>' });
+        m.querySelector("[data-ok]").onclick = function () { NT.remove(t); m._close(); render(); NT.toast("Template deleted."); };
+      }
+    }
+    function askText(title, text, label, required, cb) {
+      var m = NT.modal({ small: true, title: title, body: "<p class=\"tpl-meta\" style=\"font-size:13px\">" + text + '</p><div class="tpl-field"><label>' + label + '</label><textarea data-t></textarea></div>', foot: '<button class="btn" data-close>Cancel</button><button class="btn btn--black" data-ok>Send</button>' });
+      m.querySelector("[data-ok]").onclick = function () { var v = m.querySelector("[data-t]").value.trim(); if (required && !v) { NT.toast("Please add a reason."); return; } m._close(); cb(v); };
+    }
+    function openPreview(t) {
+      var v = NT.viewOf(t);
+      var side = '<div class="tpl-tchips">' + scopeBadge(t) + "</div>" + (t.description ? "<p>" + esc(t.description) + "</p>" : "") +
+        '<dl class="tpl-facts"><dt>Owner</dt><dd>' + (t.scope === "system" ? "System library" : esc(t.owner) + " · " + esc(NT.teamName(t.teamId))) + "</dd><dt>Version</dt><dd>v" + v.version + (t.approvedVersion && t.approvedVersion !== t.version && t.teamId === S().team ? " (Global sees v" + t.approvedVersion + ")" : "") + "</dd><dt>Format</dt><dd>" + esc(t.formats.join(", ")) + "</dd><dt>Click flow</dt><dd>" + (t.click === "multi" ? "Multi" : "Single") + "</dd><dt>Style</dt><dd>" + esc(t.style.join(", ") || "—") + "</dd><dt>Vertical</dt><dd>" + esc(t.vertical.join(", ") || "—") + "</dd><dt>Who can edit</dt><dd>" + (t.scope === "system" ? "Super-admin only" : t.editPolicy === "team" ? "Anyone in the team" : "Only the owner") + "</dd><dt>Used</dt><dd>" + t.uses.fill + " filled · " + t.uses.generate + " generated</dd></dl>" +
+        '<div class="tpl-sec"><span>Fields (' + v.fields.length + ")</span></div>" + v.fields.map(function (f) { return '<div class="tpl-vrow"><span>' + (f.locked ? "🔒 " : "") + "<b>" + esc(f.label) + "</b> · " + NT.FIELD_TYPES[f.type] + (f.required ? " · required" : "") + '</span><span class="tpl-meta" style="flex:0 1 auto;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (f.type === "image" ? "image" : esc(f.default)) + "</span></div>"; }).join("") +
+        '<div class="tpl-note tpl-note--warn">Placeholders (example.com links, sample phone, widget slots) block publishing until replaced.</div><div style="display:flex;gap:6px;flex-wrap:wrap" data-pactions>' + actions(t, true) + "</div>";
+      var m = NT.modal({ title: esc(t.name), sub: esc(t.formats.join(", ")) + " · v" + v.version, body: NT.previewPane() + '<div class="tpl-side">' + side + "</div>" });
+      NT.wireDevice(m); m.querySelector("[data-pv]").srcdoc = NT.applyFields(v.html, v.fields, {});
+      m.querySelectorAll("[data-pactions] [data-act]").forEach(function (b) { b.onclick = function () { m._close(); act(b.dataset.act, b.dataset.id); }; });
+    }
+
+    /* ---------- chrome ---------- */
+    document.getElementById("tpl-team").innerHTML = NT.TEAMS.map(function (t) { return '<option value="' + t.id + '">' + esc(t.name) + "</option>"; }).join("");
+    document.getElementById("tpl-team").onchange = function (e) { NT.setState({ team: e.target.value }); ui.sel = []; render(); };
+    document.getElementById("tpl-role").onchange = function (e) { NT.setState({ role: e.target.value }); render(); };
+    document.getElementById("tpl-reset").onclick = function () { NT.reset(); ui = { tab: "all", q: "", sort: "updated", f: { format: [], click: [], color: [] }, sel: [] }; persistUi(); document.getElementById("tpl-q").value = ""; render(); NT.toast("Demo data reset."); };
+    var q = document.getElementById("tpl-q"); q.value = ui.q; q.oninput = function () { ui.q = q.value; persistUi(); render(); };
+    var so = document.getElementById("tpl-sort"); so.value = ui.sort; so.onchange = function () { ui.sort = so.value; persistUi(); render(); };
+    render();
+  })();
+  </script>
+</body>
+</html>
