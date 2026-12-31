@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="keyword-blocks.css?v=20260826h" />
   <link rel="stylesheet" href="templates.css" />
+  <link rel="stylesheet" href="deal-required.css" />
 </head>
 <body class="editor-open">
   <div class="editor-shell" data-editor-domain="offers.acme.com">
@@ -222,6 +223,7 @@
               <div class="feature-card__body">Changed your mind? Send it back, no questions asked.</div>
             </div>
           </div>
+          <button type="button" class="preview-cta preview-cta--second" id="preview-cta-2">See details</button>
 
           <div class="editor-chrome-slot editor-chrome-slot--cmp">
             <div id="editor-shell-cmp-view" class="editor-shell-view editor-shell-view--cmp"></div>
@@ -261,35 +263,7 @@
               <svg class="settings-acc__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
             <div class="settings-acc__body">
-              <div class="field field--settings">
-                <label for="editor-offer-dest-trigger">Destination URL</label>
-                <div class="offer-dest-picker" id="editor-offer-dest-picker">
-                  <button type="button" class="offer-dest-picker__trigger" id="editor-offer-dest-trigger" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="offer-dest-picker__label" id="editor-offer-dest-label">Select deal…</span>
-                    <svg class="offer-dest-picker__caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-                  </button>
-                  <div class="offer-dest-picker__panel" id="editor-offer-dest-panel" hidden>
-                    <div class="offer-dest-picker__panel-head">
-                      <p class="offer-dest-picker__panel-title">Select deal</p>
-                      <p class="offer-dest-picker__panel-sub muted">Advertiser → Offer · sets CTA URL</p>
-                    </div>
-                    <div class="search-wrap offer-dest-picker__search">
-                      <input type="search" class="input" id="editor-offer-dest-search" placeholder="Search advertiser or offer…" autocomplete="off" />
-                    </div>
-                    <ul class="offer-parent-picker__list" id="editor-offer-dest-list" role="listbox" aria-label="Deals"></ul>
-                  </div>
-                </div>
-              </div>
-
-              <div class="offer-dest-url-box" id="editor-offer-dest-url-box" hidden>
-                <p class="offer-dest-url-box__label">CTA URL</p>
-                <p class="offer-dest-url-box__url mono" id="editor-offer-dest-url"></p>
-                <div class="offer-dest-url-box__actions">
-                  <button type="button" class="btn btn--sm" id="editor-offer-dest-copy">Copy</button>
-                  <a class="btn btn--sm" id="editor-offer-dest-view" href="#" target="_blank" rel="noopener">View</a>
-                </div>
-              </div>
-              <p class="settings-acc__hint muted" id="editor-offer-dest-empty">Select a deal to load its CTA URL.</p>
+              <div id="editor-deal-panel"></div>
 
               <div class="settings-cta-card">
                 <p class="settings-cta-card__label">CTA 1</p>
@@ -297,6 +271,15 @@
                   <label for="variant-settings-cta-text">Text</label>
                   <input type="text" id="variant-settings-cta-text" placeholder="Shop Now →" />
                 </div>
+                <div data-dr-cta="1"></div>
+              </div>
+              <div class="settings-cta-card" id="editor-cta-card-2">
+                <p class="settings-cta-card__label">CTA 2</p>
+                <div class="field field--settings">
+                  <label for="variant-settings-cta-text-2">Text</label>
+                  <input type="text" id="variant-settings-cta-text-2" value="See details" />
+                </div>
+                <div data-dr-cta="2"></div>
               </div>
             </div>
           </details>
@@ -492,6 +475,17 @@
           <div class="publish-section">
             <div class="publish-section__head">
               <div>
+                <h4>Deals</h4>
+                <p class="muted">Every variant in rotation needs a deal. Draft deals and custom URLs can publish.</p>
+              </div>
+            </div>
+            <div class="dr-pub" id="publish-deals"></div>
+            <p class="dr-note dr-note--bad" id="publish-deals-warn" role="status" hidden></p>
+          </div>
+
+          <div class="publish-section">
+            <div class="publish-section__head">
+              <div>
                 <h4>Variants in rotation</h4>
                 <p class="muted">Pick which variants serve traffic and how the split is allocated.</p>
               </div>
@@ -608,6 +602,10 @@
             <div class="publish-review__row">
               <span class="publish-review__k">Traffic Split</span>
               <span class="publish-review__v" id="review-variants">—</span>
+            </div>
+            <div class="publish-review__row">
+              <span class="publish-review__k">Deals</span>
+              <span class="publish-review__v" id="review-deals">—</span>
             </div>
             <div class="publish-review__row">
               <span class="publish-review__k">Site shell</span>
@@ -741,10 +739,12 @@
   <script src="integrations-catalog.js"></script>
   <script src="macro-enriched-lander-urls.js"></script>
   <script src="site-shell.js"></script>
+  <script src="deal-landers.js"></script>
+  <script src="deal-required.js"></script>
   <script>
     // ---- Read ?name=... to rename the title (e.g. when opened from "+ New Lander")
     var params = new URLSearchParams(window.location.search);
-    var name   = params.get("name");
+    var name   = params.get("name") || ""; // global "name" is window.name, which turns null into "null"
     var isNew  = params.get("new") === "1";
 
     if (name) {
@@ -853,6 +853,11 @@
         addBubble(trimmed, "user");
       }
       input.value = "";
+      var linkReply = window.nexusCtaLinkFromChat ? window.nexusCtaLinkFromChat(trimmed) : "";
+      if (linkReply) {
+        setTimeout(function () { addBubble(linkReply, "ai"); }, 450);
+        return;
+      }
       setTimeout(function () {
         var kbPlaced = typeof maybePlaceAndStyleKbFromChat === "function" && maybePlaceAndStyleKbFromChat(trimmed);
         var kbStyled = !kbPlaced && typeof maybeApplyKbStyleFromChat === "function" && maybeApplyKbStyleFromChat(trimmed);
@@ -1826,41 +1831,6 @@
       var nameInput = document.getElementById("variant-settings-name");
       var ctaTextInput = document.getElementById("variant-settings-cta-text");
       var previewCtaEl = document.getElementById("preview-cta");
-      var destTrigger = document.getElementById("editor-offer-dest-trigger");
-      var destPanel = document.getElementById("editor-offer-dest-panel");
-      var destLabel = document.getElementById("editor-offer-dest-label");
-      var destSearch = document.getElementById("editor-offer-dest-search");
-      var destList = document.getElementById("editor-offer-dest-list");
-      var destUrlBox = document.getElementById("editor-offer-dest-url-box");
-      var destUrlEl = document.getElementById("editor-offer-dest-url");
-      var destEmpty = document.getElementById("editor-offer-dest-empty");
-      var destCopyBtn = document.getElementById("editor-offer-dest-copy");
-      var destViewLink = document.getElementById("editor-offer-dest-view");
-      var VARIANT_TEAM_OFFER_KEY = "nexus.variant.teamOffer.v1";
-
-      var advertisers = [
-        { id: "adv-hb", name: "HomeBuddy" },
-        { id: "adv-bv", name: "BeenVerified" },
-        { id: "adv-sf", name: "SelectQuote" }
-      ];
-      var parentOffers = [
-        { id: "po-hb-wis",  advertiserId: "adv-hb", name: "Walk-in showers", ctaUrl: "https://trk.pmsrv.co/v2/trk?adid=RmWGqVoe&akey=cac2c3c0-d6d7-45b7-b3f0-3d107b37584f" },
-        { id: "po-hb-wit",  advertiserId: "adv-hb", name: "Walk-in Tubs",     ctaUrl: "https://trk.pmsrv.co/v2/trk?adid=Xk9pLmTu&akey=b1c2d3e4-f5a6-7890-abcd-ef1234567890" },
-        { id: "po-hb-roof", advertiserId: "adv-hb", name: "Roofing",          ctaUrl: "https://trk.pmsrv.co/v2/trk?adid=QwRoof01&akey=a1b2c3d4" },
-        { id: "po-bv-vin",  advertiserId: "adv-bv", name: "VIN Search",       ctaUrl: "https://trk.pmsrv.co/v2/trk?adid=BvVin01&akey=z9y8x7w6" },
-        { id: "po-bv-obit", advertiserId: "adv-bv", name: "Obituary search",  ctaUrl: "https://trk.pmsrv.co/v2/trk?adid=Obit01&akey=obit-key-demo" },
-        { id: "po-sf-auto", advertiserId: "adv-sf", name: "Auto Insurance",   ctaUrl: "https://trk.pmsrv.co/v2/trk?adid=SfAuto01&akey=m1n2o3p4" },
-        { id: "po-sf-life", advertiserId: "adv-sf", name: "Life Insurance",   ctaUrl: "https://trk.pmsrv.co/v2/trk?adid=SfLife01&akey=x1y2z3" }
-      ];
-      var teamOffers = [
-        { id: "to-hb-wis",  parentOfferId: "po-hb-wis",  displayName: "", status: "active", ctaUrl: null },
-        { id: "to-hb-wit",  parentOfferId: "po-hb-wit",  displayName: "", status: "active", ctaUrl: null },
-        { id: "to-hb-roof", parentOfferId: "po-hb-roof", displayName: "", status: "active", ctaUrl: null },
-        { id: "to-bv-vin",  parentOfferId: "po-bv-vin",  displayName: "", status: "active", ctaUrl: null },
-        { id: "to-bv-obit", parentOfferId: "po-bv-obit", displayName: "", status: "inactive", ctaUrl: null },
-        { id: "to-sf-auto", parentOfferId: "po-sf-auto", displayName: "", status: "active", ctaUrl: null }
-      ];
-
       function currentLanderName() {
         return (document.getElementById("editor-lander-title").textContent || "").trim() || "default";
       }
@@ -1868,113 +1838,29 @@
         if (!variantSel || !variantSel.options[variantSel.selectedIndex]) return "";
         return variantSel.options[variantSel.selectedIndex].text || "";
       }
-      function variantOfferKey(landerName, variantName) {
-        return landerName + "::" + variantName;
-      }
-      function loadAllVariantOffers() {
-        try { return JSON.parse(localStorage.getItem(VARIANT_TEAM_OFFER_KEY)) || {}; } catch (e) { return {}; }
-      }
-      function saveVariantTeamOffer(landerName, variantName, teamOfferId) {
-        var all = loadAllVariantOffers();
-        all[variantOfferKey(landerName, variantName)] = teamOfferId;
-        try { localStorage.setItem(VARIANT_TEAM_OFFER_KEY, JSON.stringify(all)); } catch (e) {}
-      }
-      function parentById(id) {
-        return parentOffers.find(function (p) { return p.id === id; });
-      }
-      function advertiserName(advId) {
-        var a = advertisers.find(function (x) { return x.id === advId; });
-        return a ? a.name : "Advertiser";
-      }
-      function teamOfferLabel(to) {
-        var p = parentById(to.parentOfferId);
-        if (to.displayName) return to.displayName;
-        return p ? p.name : to.id;
-      }
-      function resolvedCtaUrl(to) {
-        if (to.ctaUrl) return to.ctaUrl;
-        var p = parentById(to.parentOfferId);
-        return p ? (p.ctaUrl || "") : "";
-      }
-      function findTeamOffer(id) {
-        return teamOffers.find(function (t) { return t.id === id; });
-      }
-      function currentTeamOfferId() {
-        return loadAllVariantOffers()[variantOfferKey(currentLanderName(), currentVariantName())] || "";
-      }
-      function closeDestPanel() {
-        if (!destPanel) return;
-        destPanel.hidden = true;
-        if (destTrigger) destTrigger.setAttribute("aria-expanded", "false");
-      }
-      function openDestPanel() {
-        if (!destPanel) return;
-        destPanel.hidden = false;
-        if (destTrigger) destTrigger.setAttribute("aria-expanded", "true");
-        if (destSearch) { destSearch.value = ""; destSearch.focus(); }
-        renderDestList("");
-      }
-      function renderDestList(q) {
-        if (!destList) return;
-        var needle = (q || "").trim().toLowerCase();
-        var groups = {};
-        teamOffers.forEach(function (to) {
-          if (to.status === "inactive") return;
-          var p = parentById(to.parentOfferId);
-          if (!p) return;
-          var adv = advertiserName(p.advertiserId);
-          var label = teamOfferLabel(to);
-          var hay = (adv + " " + label + " " + p.name).toLowerCase();
-          if (needle && hay.indexOf(needle) === -1) return;
-          if (!groups[adv]) groups[adv] = [];
-          groups[adv].push({ to: to, parent: p });
+      // New lander from Home: the chosen deal applies to every variant, once
+      var startDeal = params.get("deal");
+      if (startDeal && NexusDeals.find(startDeal)) {
+        Array.prototype.forEach.call(variantSel.options, function (o) {
+          if (o.value !== "__new__") NexusDeals.set(currentLanderName(), o.text, { deal: startDeal, src: "deal", custom: "", reason: "", ctas: {} });
         });
-        var advNames = Object.keys(groups).sort();
-        if (!advNames.length) {
-          destList.innerHTML = '<li class="offer-parent-picker__empty muted">No deals match your search.</li>';
-          return;
-        }
-        var picked = currentTeamOfferId();
-        destList.innerHTML = advNames.map(function (adv) {
-          return '<li class="offer-parent-picker__group">' +
-            '<div class="offer-parent-picker__group-head">' + variantEsc(adv) + '</div>' +
-            '<ul class="offer-parent-picker__group-list">' +
-              groups[adv].map(function (row) {
-                var url = resolvedCtaUrl(row.to);
-                var disabled = !url;
-                var sel = picked === row.to.id ? ' is-selected' : '';
-                return '<li class="offer-parent-picker__item' + sel + (disabled ? ' is-taken' : '') + '" role="option" data-team-offer-id="' + variantEsc(row.to.id) + '"' + (disabled ? ' aria-disabled="true"' : ' tabindex="0"') + '>' +
-                  '<span class="offer-parent-picker__name">' + variantEsc(teamOfferLabel(row.to)) + '</span>' +
-                  '<span class="offer-parent-picker__meta muted">' + (disabled ? 'No CTA URL' : 'CPA') + '</span>' +
-                '</li>';
-              }).join("") +
-            '</ul>' +
-          '</li>';
-        }).join("");
+        params.delete("deal");
+        history.replaceState(null, "", "?" + params.toString());
       }
-      function refreshDestDisplay() {
-        var id = currentTeamOfferId();
-        var to = id ? findTeamOffer(id) : null;
-        var url = to ? resolvedCtaUrl(to) : "";
-        if (to && url) {
-          var p = parentById(to.parentOfferId);
-          if (destLabel) destLabel.textContent = advertiserName(p ? p.advertiserId : "") + " — " + teamOfferLabel(to);
-          if (destUrlEl) destUrlEl.textContent = url;
-          if (destViewLink) destViewLink.href = url;
-          if (destUrlBox) destUrlBox.hidden = false;
-          if (destEmpty) destEmpty.hidden = true;
-        } else {
-          if (destLabel) destLabel.textContent = "Select deal…";
-          if (destUrlBox) destUrlBox.hidden = true;
-          if (destEmpty) destEmpty.hidden = false;
-        }
-      }
+      var renderDeal = NexusDeals.mountEditor(document.getElementById("editor-deal-panel"), {
+        lander: currentLanderName, variant: currentVariantName
+      });
+      window.nexusCtaLinkFromChat = function (text) {
+        var reply = NexusDeals.fromChat(currentLanderName(), currentVariantName(), text);
+        if (reply) renderDeal();
+        return reply;
+      };
       function syncSettingsRail() {
         if (!variantSel || variantSel.value === "__new__") return;
         if (nameInput) nameInput.value = currentVariantName();
         if (ctaTextInput && previewCtaEl) ctaTextInput.value = previewCtaEl.textContent || "";
-        refreshDestDisplay();
-        closeDestPanel();
+        document.querySelectorAll("[data-dr-cta]").forEach(function (b) { delete b.dataset.open; });
+        renderDeal();
       }
       function saveVariantNameFromRail() {
         if (!variantSel || variantSel.value === "__new__" || !nameInput) return;
@@ -1984,13 +1870,7 @@
         if (!newName || newName === oldName) return;
         var opt = variantSel.options[variantSel.selectedIndex];
         opt.textContent = newName;
-        var offerPick = loadAllVariantOffers()[variantOfferKey(landerName, oldName)];
-        if (offerPick) {
-          saveVariantTeamOffer(landerName, newName, offerPick);
-          var all = loadAllVariantOffers();
-          delete all[variantOfferKey(landerName, oldName)];
-          try { localStorage.setItem(VARIANT_TEAM_OFFER_KEY, JSON.stringify(all)); } catch (e) {}
-        }
+        NexusDeals.rename(landerName, oldName, newName);
         if (previewTitleEl) previewTitleEl.textContent = landerName + " · " + newName;
       }
 
@@ -2000,43 +1880,17 @@
           settingsToggle.setAttribute("aria-expanded", open ? "false" : "true");
         });
       }
-      if (destTrigger) {
-        destTrigger.addEventListener("click", function (e) {
-          e.stopPropagation();
-          if (destPanel && destPanel.hidden) openDestPanel();
-          else closeDestPanel();
-        });
-      }
-      if (destSearch) destSearch.addEventListener("input", function () { renderDestList(destSearch.value); });
-      if (destList) {
-        destList.addEventListener("click", function (e) {
-          var item = e.target.closest("[data-team-offer-id]");
-          if (!item || item.getAttribute("aria-disabled") === "true") return;
-          var tid = item.getAttribute("data-team-offer-id");
-          saveVariantTeamOffer(currentLanderName(), currentVariantName(), tid);
-          refreshDestDisplay();
-          closeDestPanel();
-        });
-      }
-      document.addEventListener("click", function (e) {
-        if (!e.target.closest("#editor-offer-dest-picker")) closeDestPanel();
-      });
-      if (destCopyBtn) {
-        destCopyBtn.addEventListener("click", function () {
-          var url = destUrlEl ? destUrlEl.textContent : "";
-          if (!url || !navigator.clipboard) return;
-          navigator.clipboard.writeText(url).then(function () {
-            destCopyBtn.textContent = "Copied";
-            setTimeout(function () { destCopyBtn.textContent = "Copy"; }, 1500);
-          });
-        });
-      }
       if (nameInput) nameInput.addEventListener("change", saveVariantNameFromRail);
       if (ctaTextInput && previewCtaEl) {
         ctaTextInput.addEventListener("input", function () {
           previewCtaEl.textContent = ctaTextInput.value;
         });
       }
+
+      var ctaText2 = document.getElementById("variant-settings-cta-text-2");
+      if (ctaText2) ctaText2.addEventListener("input", function () {
+        document.getElementById("preview-cta-2").textContent = ctaText2.value;
+      });
 
       window.nexusSyncEditorSettingsRail = syncSettingsRail;
       syncSettingsRail();
@@ -2293,15 +2147,34 @@
       publishUpdateNextEnabled();
     }
 
+    // ---- Deal check: only "No deal" blocks publishing
+    function publishDealNames() {
+      return publishRotation.filter(function (r) { return r.included; }).map(function (r) { return r.name; });
+    }
+    function publishDealsMissing() {
+      return NexusDeals.missing(publishCurrentLanderName(), publishDealNames());
+    }
+    function publishRenderDeals() {
+      NexusDeals.renderPublish(document.getElementById("publish-deals"), publishCurrentLanderName(), publishDealNames(), function () {
+        publishRenderDeals();
+        publishUpdateNextEnabled();
+        if (window.nexusSyncEditorSettingsRail) window.nexusSyncEditorSettingsRail();
+      });
+      var miss = publishDealsMissing(), warn = document.getElementById("publish-deals-warn");
+      warn.hidden = !miss.length;
+      warn.textContent = miss.length ? miss.join(", ") + (miss.length > 1 ? " need" : " needs") + " a deal before you can publish." : "";
+    }
+
     function publishUpdateNextEnabled() {
       if (publishCurrentStep === 1) {
         var domainOk = !!publishDomain.value;
-        var ok = domainOk && shellReady && publishRotationOk;
+        var ok = domainOk && shellReady && publishRotationOk && !publishDealsMissing().length;
         publishNext.disabled = !ok;
         publishNext.title = !domainOk
           ? "Pick a domain to continue"
           : (!shellReady ? "Add header, footer & CMP in Site Shell to continue"
-          : (!publishRotationOk ? "Include at least one variant and split totaling 100%" : ""));
+          : (!publishRotationOk ? "Include at least one variant and split totaling 100%"
+          : (publishDealsMissing().length ? "Choose a deal for every variant to continue" : "")));
       } else if (publishCurrentStep === 2) {
         publishNext.disabled = false;
         publishNext.title = "";
@@ -2470,6 +2343,7 @@
         );
       }).join("");
       publishRotationEl.innerHTML = html;
+      publishRenderDeals();
       publishRecomputeRotation();
     }
 
@@ -2701,6 +2575,11 @@
       if (rL) rL.textContent = landerName || "—";
       if (rU) rU.textContent = url;
       if (rV) rV.textContent = rotationText;
+      var rD = document.getElementById("review-deals");
+      if (rD) rD.textContent = publishDealNames().map(function (n) {
+        var ds = NexusDeals.status(publishCurrentLanderName(), n);
+        return n + ": " + ds.title + (ds.kind === "ready" ? "" : " (" + ds.label.toLowerCase() + ")");
+      }).join(" · ") || "—";
       if (rS) rS.textContent = shellParts.join(" · ") || "—";
       if (rP) rP.textContent = pageText;
       if (rVa) rVa.textContent = varsText;
@@ -2802,6 +2681,10 @@
       if (m.disabled) return;
       if (m.kind === "wizard") { publishMode = "wizard";    openPublishWizard(); return; }
       if (m.kind === "wizard-republish") { publishMode = "republish"; openPublishWizard(); return; }
+      if (/^confirm/.test(m.kind) && NexusDeals.missing(landerNameForState(), [variantNameForState()]).length) {
+        editorPublishToast("Choose a deal for " + variantNameForState() + " in Settings → Call to Action first.");
+        return;
+      }
       if (m.kind === "confirm-activate") { openPublishConfirm("activate"); return; }
       if (m.kind === "confirm-changes")  { openPublishConfirm("changes");  return; }
     });

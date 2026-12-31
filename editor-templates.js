@@ -32,6 +32,12 @@
   function addOption(v, before) {
     var key = "tpl-" + v.id;
     tplVars[key] = v;
+    // Template filled from a deal → the variant starts with that deal
+    var src = v.sourceTemplate || {};
+    if (src.dealName && window.NexusDeals) {
+      var dealId = NexusDeals.byName(src.dealName.split("·").pop().trim());
+      if (dealId && !NexusDeals.get(landerName, v.name).deal) NexusDeals.set(landerName, v.name, { deal: dealId });
+    }
     var o = document.createElement("option"); o.value = key; o.textContent = v.name;
     sel.insertBefore(o, before || sel.querySelector('option[value="__new__"]'));
     return key;

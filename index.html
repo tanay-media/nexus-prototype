@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Home · nexus</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="deal-required.css" />
 </head>
 <body>
   <div class="top-strip"></div>
@@ -56,9 +57,14 @@
 
         <div class="builder-card">
           <div class="builder-card__left">
-            <textarea id="home-build-prompt" placeholder="Describe the lander you want — audience, offer, tone, reference URL, anything else. I'll ask for what's missing."></textarea>
+            <div class="dr-home">
+              <span class="dr-label">Which deal is this for? <em>(required)</em></span>
+              <div id="home-deal"></div>
+            </div>
+            <textarea id="home-build-prompt" aria-label="Describe the lander you want" placeholder="Describe the lander you want — audience, offer, tone, reference URL, anything else. I'll ask for what's missing."></textarea>
             <div class="build-row">
-              <button type="button" class="btn btn--black" id="home-build-btn">Build</button>
+              <button type="button" class="btn btn--black" id="home-build-btn" disabled>Build</button>
+              <p class="dr-home__hint" id="home-deal-hint">Choose a deal to turn on Build.</p>
             </div>
           </div>
           <div class="builder-card__right">
@@ -323,6 +329,7 @@
   </dialog>
 
   <script src="app.js"></script>
+  <script src="deal-required.js"></script>
   <script src="thumbs.js"></script>
   <script>
     // ---------------------------------------------------------------
@@ -331,6 +338,18 @@
     (function () {
       var btn = document.getElementById("home-build-btn");
       var ta  = document.getElementById("home-build-prompt");
+
+      // Every lander starts from a deal: Build stays off until one is chosen
+      var homeDeal = null;
+      function drawHomeDeal() {
+        NexusDeals.picker(document.getElementById("home-deal"), {
+          value: homeDeal, label: "Which deal is this for", placeholder: "Choose deal or add one from a URL",
+          onChange: function (id) { homeDeal = id; drawHomeDeal(); }
+        });
+        btn.disabled = !homeDeal;
+        document.getElementById("home-deal-hint").textContent = homeDeal ? "Every CTA will use this deal." : "Choose a deal to turn on Build.";
+      }
+      drawHomeDeal();
 
       // Suggestion cards fill the textarea (confirm if that would replace existing text)
       document.querySelectorAll(".builder-card__right .suggest").forEach(function (a) {
@@ -348,6 +367,7 @@
 
       function startBuild() {
         var prompt = (ta && ta.value.trim()) || "";
+        if (!homeDeal) return;
         if (!prompt) { ta && ta.focus(); return; }
         openPlan({ prompt: prompt });
       }
@@ -578,7 +598,7 @@
       }
 
       function gotoEditor(skipped) {
-        var q = new URLSearchParams({ "new": "1" });
+        var q = new URLSearchParams({ "new": "1", name: "New lander", landerStatus: "draft", variantStatus: "inactive", deal: homeDeal });
         if (plan && plan.prompt) q.set("prompt", plan.prompt);
         if (skipped) {
           q.set("planSkipped", "1");
